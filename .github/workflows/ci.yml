@@ -1,0 +1,22 @@
+name: Addition CI Pipeline
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Run addition program
+        run: python addition.py
+
+      - name: Run automated tests
+        run: python test_addition.py
